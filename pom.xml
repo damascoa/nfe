@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.github.wmixvideo</groupId>
     <artifactId>nfe</artifactId>
-    <version>5.1.16-SNAPSHOT</version>
+    <version>5.1.17</version>
     <packaging>jar</packaging>
     <name>nfe</name>
     <description>Biblioteca de comunicacao de nota fiscal eletronica brasileira</description>
@@ -20,7 +20,7 @@
         <url>git@github.com:wmixvideo/nfe.git</url>
         <connection>scm:git:git@github.com:wmixvideo/nfe.git</connection>
         <developerConnection>scm:git:git@github.com:wmixvideo/nfe.git</developerConnection>
-        <tag>HEAD</tag>
+        <tag>v5.1.17</tag>
     </scm>
 
     <developers>
@@ -39,7 +39,8 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <commons-lang3.version>3.22.0</commons-lang3.version>
         <simple-xml.version>2.7.1</simple-xml.version>
-		<httpclient5.version>5.6.5</httpclient5.version>
+		<!-- Java 8 (JDK 8u202): httpclient5 5.6.x usa SocketOptions.TCP_KEEPIDLE (NoSuchField). Pin 5.4.4, igual ao Metre-SG. -->
+		<httpclient5.version>5.4.4</httpclient5.version>
     </properties>
 
     <dependencies>
@@ -170,7 +171,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
             </plugin>
 
             <!-- Cobertura de testes -->
@@ -334,7 +335,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.6.1</version>
+                        <version>3.7.0</version>
                     </plugin>
                 </plugins>
             </build>
